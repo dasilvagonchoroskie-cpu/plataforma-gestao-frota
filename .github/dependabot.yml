@@ -1,6 +1,8 @@
 # Atualizações automáticas (Dependabot): toda semana abre pedidos de
 # atualização para as ações do GitHub e os pacotes Dart/Flutter. A Esteira
 # testa cada pedido; nada entra sem passar nos testes.
+# cooldown: versões recém-publicadas só são propostas depois de 7 dias,
+# tempo para pacotes maliciosos ou instáveis serem notados e retirados.
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -8,6 +10,8 @@ updates:
     schedule:
       interval: weekly
       day: monday
+    cooldown:
+      default-days: 7
     groups:
       acoes:
         patterns: ['*']
@@ -23,6 +27,8 @@ updates:
     schedule:
       interval: weekly
       day: monday
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5
     groups:
       pacotes-pequenos:
