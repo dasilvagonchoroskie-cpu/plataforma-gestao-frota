@@ -26,7 +26,9 @@ const cam3 = 'cam-3';
 
 DateTime dia(int d, {int hora = 10}) {
   final agora = DateTime.now();
-  return DateTime(agora.year, agora.month, d, hora);
+  // Nos primeiros dias do mês, um dia futuro cairia fora do período do acerto
+  // (do dia 1 até hoje) e o teste falharia só por causa da data do calendário.
+  return DateTime(agora.year, agora.month, d > agora.day ? agora.day : d, hora);
 }
 
 String iso(DateTime d) => d.toUtc().toIso8601String();
